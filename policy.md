@@ -1,8 +1,8 @@
 # Apple Root Program Policy
 
-**Version 2.0**
+**Version 2.1**
 
-**Effective 2026-08-01**
+**Effective 2026-12-10**
 
 ## Introduction
 
@@ -59,6 +59,7 @@ The minimum required contents are specified in Section 1.2.3.1.
 
 | Version | Date | Change Description |
 | :------ | :--- | :----------------- |
+| 2.1 | 2026-12-10 | Added Section 1.7.1, setting deprecation dates for ECDSA P-256 keys in CA Certificates. |
 | 2.0 | 2026-08-01 | Added Appendix A defining Trust Purposes and their required Extended Key Usage values. Separated the SSL Baseline and Network Security audit criteria, and added Network Security audits for S/MIME and VMC. Effective 2026-08-01, Subordinate CA Certificates MUST contain an Extended Key Usage extension and MUST NOT assert anyExtendedKeyUsage, Externally Operated Subordinate CAs require Apple approval before issuance, and Root Inclusion Requests require a minimum of RSA 4096-bit or ECDSA 384-bit. Effective 2027-02-01, S/MIME subscriber certificates MUST include at least one rfc822Name. Effective 2027-07-01, Subordinate CA Certificates MUST be dedicated to a single Trust Purpose and each CP/CPS MUST be a Markdown document scoped to a single Trust Purpose. Detailed Controls Report attestation requirements apply to audit periods starting on or after 2027-07-01. |
 | 1.0 | 2023-08-15 | Last version before versioning was introduced |
 
@@ -306,6 +307,15 @@ A Subordinate CA Certificate signed on or after 2027-07-01 MUST be dedicated to 
 For the purposes of this Section, a renewal, re-key, or cross-sign produces a new Subordinate CA Certificate whose signing date is the date of that issuance. Apple MAY require a CA Owner to discontinue issuance from a Subordinate CA Certificate qualifying under (b) at any time.
 
 *Note*: This requirement is consistent with and may overlap with requirements in applicable CA/Browser Forum Baseline Requirements.
+
+#### 1.7.1 ECDSA P-256 Keys in CA Certificates
+
+For every Trust Purpose:
+
+* A CA Owner MUST NOT sign a Subordinate CA Certificate that has an ECDSA P-256 key, including a cross-certificate.
+* Effective 2027-01-15, a CA Owner MUST NOT use an ECDSA P-256 key to sign a Subscriber certificate or a precertificate.
+
+*Note*: On 2027-03-15, Apple will block all CA Certificates currently in the Apple Root Program that have an ECDSA P-256 key, for every Trust Purpose. The block does not depend on the key in a Subscriber certificate. Apple also encourages CA Owners to immediately stop issuing Subscriber certificates that have an ECDSA P-256 key or that are signed with one.
 
 ## 2. Policy Requirements
 
